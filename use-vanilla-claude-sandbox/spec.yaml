@@ -1,8 +1,8 @@
 schemaVersion: "1"
 kind: mixin
-name: vanilla-sandbox
-displayName: Vanilla Sandbox
-description: Replace sbx's project-assuming parent CLAUDE.md with a sandbox-environment guide at the agent's home directory
+name: use-vanilla-sandbox
+displayName: Use vanilla sandbox
+description: Replace sbx's project-assuming parent CLAUDE.md with a sandbox environment guide at the agent's home directory
 commands:
   startup:
     - command:
