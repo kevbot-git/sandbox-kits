@@ -1,0 +1,13 @@
+schemaVersion: "1"
+kind: mixin
+name: bun
+displayName: Bun
+description: Install the Bun runtime for the agent user
+commands:
+  install:
+    - command: npm i -g bun
+      user: "1000"
+      description: Install bun via npm
+network:
+  allowedDomains:
+    - "registry.npmjs.org"

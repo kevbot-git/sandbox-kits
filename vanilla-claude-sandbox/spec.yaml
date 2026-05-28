@@ -1,0 +1,34 @@
+schemaVersion: "1"
+kind: mixin
+name: vanilla-sandbox
+displayName: Vanilla Sandbox
+description: Replace sbx's project-assuming parent CLAUDE.md with a sandbox-environment guide at the agent's home directory
+commands:
+  startup:
+    - command:
+        - bash
+        - -c
+        - |
+          LOG=/tmp/vanilla-claude-sandbox-startup.log
+          {
+            echo "=== vanilla-sandbox startup: $(date -Iseconds) ==="
+            echo "pwd:  $(pwd)"
+            echo "HOME: ${HOME:-<unset>}"
+            if [ -f "${HOME}/CLAUDE_SANDBOX.md" ]; then
+              set -x
+              rm -fv "$(dirname "$(pwd)")/CLAUDE.md"
+              mkdir -p "${HOME}/.claude"
+              mv -v "${HOME}/CLAUDE_SANDBOX.md" "${HOME}/.claude/CLAUDE.md"
+              set +x
+            else
+              echo "CLAUDE_SANDBOX.md not present (already migrated)"
+            fi
+            echo "=== done: $(date -Iseconds) ==="
+          } >>"$LOG" 2>&1
+      user: "1000"
+      description: Replace parent CLAUDE.md with sandbox guide at agent home (logs to /tmp/vanilla-claude-sandbox-startup.log)
+network:
+  allowedDomains:
+    - "api.anthropic.com"
+    - "mcp-proxy.anthropic.com"
+    - "platform.claude.com"
