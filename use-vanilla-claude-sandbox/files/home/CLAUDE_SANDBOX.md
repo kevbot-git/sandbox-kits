@@ -33,6 +33,16 @@ export NVM_DIR="$HOME/.nvm"
 
 If bash suddenly stops producing output, check `/etc/sandbox-persistent.sh` for completion scripts, remove them, and restart the session.
 
+## Filesystem and Sensitive Files
+
+A file that is typically sensitive — `.env`, `.env.local`, `.npmrc`, `~/.aws/credentials`, SSH keys, and similar — may appear as a **symlink whose target is outside the sandbox** (so reading it fails with "No such file or directory" or a permission error, even though the link itself exists).
+
+**This is almost always deliberate.** The user symlinked the file to a host-only location specifically so its secrets are *not* exposed to the sandbox. Treat it as intended protection, not a misconfiguration:
+
+- **Do not** try to work around it (resolving the target, copying the real file in, asking the user to expose it, or bind-mounting the location).
+- **Do not** flag it as a broken symlink or a setup error.
+- Carry on without the contents. If the missing value genuinely blocks the task, say what's unavailable and let the user decide how to proceed.
+
 ## Network Access
 
 Outbound HTTP/HTTPS is firewalled. Blocked requests return **HTTP 403** with a structured body:
